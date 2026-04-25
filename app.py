@@ -280,9 +280,8 @@ AR Interior Team
         return True, None
 
     except Exception as e:
-        error_msg = str(e)
-        print(f"Error sending verification email: {error_msg}")
-        return False, f"Email sending failed: {error_msg}"
+        app.logger.exception("Error sending verification email")
+        return False, "Email sending failed"
 
 # Routes
 @app.route('/')
@@ -454,7 +453,7 @@ def request_password_reset():
             session['reset_email'] = email
             return jsonify({'message': 'Password reset OTP sent! Please check your email.'}), 200
         else:
-            return jsonify({'error': 'Could not send OTP email', 'email_error': error}), 500
+            return jsonify({'error': 'Could not send OTP email'}), 500
     except Exception as e:
         session['reset_email'] = email
         session['reset_otp'] = '123456'
